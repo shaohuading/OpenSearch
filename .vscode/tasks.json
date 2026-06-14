@@ -1,0 +1,58 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "gradle: run --debug-jvm",
+            "type": "shell",
+            "command": "./gradlew",
+            "args": ["run", "--debug-jvm"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "gradle: run (no debug)",
+            "type": "shell",
+            "command": "./gradlew",
+            "args": ["run"],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "gradle: test (single test debug)",
+            "type": "shell",
+            "command": "./gradlew",
+            "args": [
+                "test",
+                "--tests",
+                "${input:testClass}",
+                "-Dtests.jvm.argline=-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=*:8000"
+            ],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "testClass",
+            "type": "promptString",
+            "description": "测试类全限定名 (如 org.opensearch.bootstrap.BootstrapChecksTests)"
+        }
+    ]
+}

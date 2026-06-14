@@ -1,0 +1,51 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Attach to OpenSearch (run --debug-jvm)",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005,
+            "preLaunchTask": "gradle: run --debug-jvm"
+        },
+        {
+            "type": "java",
+            "name": "Attach to OpenSearch (port 5005)",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 5005
+        },
+        {
+            "type": "java",
+            "name": "Debug Gradle Test (attach 8000)",
+            "request": "attach",
+            "hostName": "localhost",
+            "port": 8000
+        },
+        {
+            "type": "java",
+            "name": "Launch OpenSearch (local dev)",
+            "request": "launch",
+            "mainClass": "org.opensearch.bootstrap.OpenSearch",
+            "projectName": "server",
+            "cwd": "${workspaceFolder}/server",
+            "vmArgs": [
+                "-Xms1g",
+                "-Xmx1g",
+                "-XX:+UseG1GC",
+                "-XX:G1ReservePercent=25",
+                "-XX:InitiatingHeapOccupancyPercent=30",
+                "-XX:+HeapDumpOnOutOfMemoryError",
+                "-Djava.security.manager=allow",
+                "-Djava.util.concurrent.ForkJoinPool.common.threadFactory=org.opensearch.secure_sm.SecuredForkJoinWorkerThreadFactory",
+                "--add-modules=jdk.incubator.vector",
+                "--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED",
+                "--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED",
+                "--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED",
+                "--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED",
+                "--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED"
+            ]
+        }
+    ]
+}

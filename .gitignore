@@ -35,7 +35,7 @@ nbactions.xml
 build/
 
 # vscode stuff
-.vscode/
+# .vscode/
 
 # testing stuff
 **/.local*
